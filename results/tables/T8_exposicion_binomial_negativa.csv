@@ -1,0 +1,5 @@
+"Modelo","n","Elasticidad","IC95_inf","IC95_sup","theta","AIC","Convergencia_optim","Dispersion_Pearson_Poisson"
+"BN offset log(área) [densidad por km2]",211,1,NA,NA,0.503501865712893,2014.25698242348,0,144.114287970934
+"BN log(área) con coeficiente libre",211,0.9570266573836,0.76462307646269,1.14943023830451,0.50392249317618,2016.066090593,0,NA
+"BN offset log(km de vía) [tasa por km]",211,1,NA,NA,0.451974153175702,2037.7939177844,0,NA
+"BN log(km de vía) con coeficiente libre",211,0.832530714404874,0.632145665119409,1.03291576369034,0.456696293061251,2037.14879169583,0,NA

@@ -1,0 +1,35 @@
+Fecha: 2026-12-07 13:51:38
+Barrios: 216 | Predictores: 12
+Respuesta: log(TCD + 1), TCD = accidentes 2012-2023 / km2
+CRS de los datos: WGS 84 / UTM zone 18N
+
+RF (ranger), datos completos:
+  ntree = 750 | mtry = 4 | min.node.size = 5
+  Sintonización: rejilla mtry {3,4,6} x min.node.size {5,10,20} por error OOB
+  Importancia: permutación
+  mtry en pliegues de VC: 3:71  4:62  6:67
+
+GWRF (SpatialML::grf):
+  Kernel: bicuadrado adaptativo | ancho de banda = 160 vecinos
+  Selección: grf.bw(), rango 40-160 paso 10, criterio R2 OOB local
+  ntree local = 500 | mtry = 4 | min.node.size = 5 (ranger por defecto)
+  Predicción en barrios retenidos: bosque local del barrio de entrenamiento más cercano
+
+GWR (GWmodel):
+  Kernel: bicuadrado adaptativo | ancho de banda (datos completos) = 154 vecinos (VC leave-one-out)
+  Rango de ancho de banda en pliegues: 115-194
+
+Binomial negativa (MASS::glm.nb): conteo ~ predictores + offset(log(área))
+  theta = 0.485 | dispersión de Pearson del Poisson = 144.11
+
+Validación cruzada:
+  Espacial: k-medias sobre centroides, 10 bloques, 10 repeticiones (particiones distintas)
+  Aleatoria: 10 pliegues, 10 repeticiones
+  Sensibilidades: 3 repeticiones | Semillas GWRF: 5
+  Semilla base: 2026
+
+I de Moran: k = 4 vecinos más cercanos, pesos estandarizados por fila
+Correlación de Spearman entre importancia OOB y retenida: 0.657
+Acuerdo de la variable localmente dominante entre semillas: 0.934
+
+Tiempo total: 1.9 hours

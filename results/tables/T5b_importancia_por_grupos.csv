@@ -1,0 +1,8 @@
+"Tipo","Elemento","DeltaMSE_media","DeltaMSE_DE","Prop_positiva"
+"Dimensión","Ambiental (sensores)",0.144276918315285,0.45154790631873,0.65
+"Dimensión","Complejidad y control",0.103441819603834,0.53443891370837,0.65
+"Dimensión","Jerarquía vial",0.987879127881154,1.14607054859648,0.89
+"Dimensión","Socioeconómica",0.572222813739046,1.22890546838862,0.67
+"Dimensión","Uso del suelo",0.214204532669893,0.616349828825857,0.68
+"Grupo correlacionado","COM_PROP + PRIM_DEN + SIG_DEN",0.0315012741650898,0.301092436117321,0.46
+"Grupo correlacionado","RESRD_DEN + INT_DEN",0.0412892044504418,0.521474876064782,0.55
